@@ -4,7 +4,7 @@ A responsive landing page for a fictional café, featuring a mobile-friendly men
 
 **Built for:** Workora Web Development – Task 2 (Responsive Landing Page)
 
-**Live website:** Add your live website link after deployment.
+**Live website:** https://saranya20068-star.github.io/kettle-lane-landing-page/
 
 ![Kettle Lane in a browser](screenshot.png)
 
@@ -31,7 +31,8 @@ You need Node.js 20 or newer. No npm installation is required.
 ## How I checked it
 
 - Ran `node check.mjs` – all 24 checks passed.
-- Tested the layout at 360px, 768px, and 1440px.
+![All 24 checks passed](screenshot-checks.png)
+- Tested the layout at 360px, 768px, 1024px, and 1440px.
 - Tested the Menu button and Escape key.
 - Checked the opening-hours status.
 
