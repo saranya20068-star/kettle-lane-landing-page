@@ -1,0 +1,11 @@
+{
+  "name": "kettle-lane",
+  "version": "1.0.0",
+  "description": "A responsive landing page for a made-up cafe: a header that becomes a menu on phones, a hero, features and cup plans laid out with Grid and Flexbox, and a sign that says whether it is open.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "check": "node check.mjs"
+  }
+}

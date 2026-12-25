@@ -1,0 +1,414 @@
+/* style.css: the look of Kettle Lane, written mobile first. The plain rules are for a phone 360 pixels
+   wide; @media (min-width: ...) blocks add to them for wider screens. TODOs 1 to 5 are the layout. */
+
+:root {
+  --ink: #2b1d14;
+  --muted: #5c4a3d;
+  --paper: #fff8ef;
+  --card: #ffffff;
+  --line: #ecdcc8;
+  --accent: #a84a24;
+  --accent-dark: #7f3519;
+  --leaf: #2f6b47;
+  --radius: 16px;
+  --space: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem);
+  margin: 0 0 0.75rem;
+}
+
+a {
+  color: var(--accent-dark);
+}
+
+main>section {
+  padding: var(--space) 1.25rem;
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 20;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.button:hover {
+  background: var(--accent-dark);
+  transform: translateY(-1px);
+}
+
+.button.ghost {
+  background: transparent;
+  color: var(--accent-dark);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.button.ghost:hover {
+  background: #fbe9dc;
+}
+
+/* ---------------------------------------------------------------- the header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 0.75rem 1.25rem;
+  background: rgb(255 248 239 / 0.94);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+
+.menu-button {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.45rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.site-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav a {
+  display: block;
+  padding: 0.5rem 0;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.site-header nav {
+  flex-basis: 100%;
+}
+
+.site-nav {
+  display: none;
+}
+
+.menu-button[aria-expanded="true"]+nav .site-nav {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 48rem) {
+  .menu-button {
+    display: none;
+  }
+
+  .site-header nav {
+    flex-basis: auto;
+  }
+
+  .site-nav {
+    display: flex;
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+}
+
+/* ---------------------------------------------------------------- the hero */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: #f6eadb;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.status::before {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: #b7791f;
+}
+
+.status[data-open="true"]::before {
+  background: var(--leaf);
+}
+
+.lead {
+  font-size: 1.15rem;
+  color: var(--muted);
+  max-width: 38rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.hero-art {
+  border-radius: calc(var(--radius) + 8px);
+}
+
+.hero {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 1.2rem + 3.6vw, 3.6rem);
+}
+
+@media (min-width: 56rem) {
+  .hero {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+}
+
+/*-------------------------------------------------------------- why people stay */
+.feature {
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.feature h3 {
+  margin: 0.75rem 0 0.35rem;
+}
+
+.feature p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.25rem;
+}
+
+/*---------------------------------------------------------------- cup plans */
+.section-lead {
+  color: var(--muted);
+  margin-top: 0;
+}
+
+.plan {
+  position: relative;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.plan h3 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.plan ul {
+  padding-left: 1.1rem;
+  color: var(--muted);
+}
+
+.price strong {
+  font-size: 2rem;
+}
+
+.plan.featured {
+  border: 2px solid var(--accent);
+  box-shadow: 0 18px 40px -24px rgb(127 53 25 / 0.55);
+}
+
+.tag {
+  position: absolute;
+  top: -0.85rem;
+  left: 1.5rem;
+  margin: 0;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.plans {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+}
+
+.plan .button {
+  margin-top: auto;
+}
+
+@media (min-width: 48rem) {
+  .plans {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ------------------------------------------------------------- visit */
+.visit-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .visit-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.hours {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.hours caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: 0.5rem;
+}
+
+.hours th,
+.hours td {
+  padding: 0.55rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.hours tr.today {
+  background: #fbe9dc;
+}
+
+.today-tag {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.site-footer {
+  padding: 2rem 1.25rem 3rem;
+  text-align: center;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+.todo-note {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 30;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: #3b2a1f;
+  color: #fff;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+
+  .button:hover {
+    transform: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

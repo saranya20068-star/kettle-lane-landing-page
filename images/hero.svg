@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440">
+  <title>Two cups of chai on a wooden table beside a steaming kettle</title>
+  <rect width="560" height="440" fill="#f6eadb"/>
+  <circle cx="440" cy="96" r="58" fill="#fbd9a8"/>
+  <rect x="0" y="318" width="560" height="122" fill="#9a5b34"/>
+  <rect x="0" y="318" width="560" height="14" fill="#7d4527"/>
+  <g fill="none" stroke="#c9b6a3" stroke-width="6" stroke-linecap="round">
+    <path d="M150 150c-14-18 14-30 0-50"/><path d="M180 140c-14-18 14-30 0-50"/>
+  </g>
+  <path d="M110 318l12-118h96l12 118z" fill="#2f6b47"/>
+  <path d="M230 230c34 0 40 48 6 54" stroke="#2f6b47" stroke-width="12" fill="none"/>
+  <rect x="140" y="182" width="60" height="20" rx="10" fill="#2f6b47"/>
+  <path d="M118 236h104" stroke="#fff8ef" stroke-width="5" opacity="0.6"/>
+  <g>
+    <path d="M300 250h70l-8 68h-54z" fill="#fff8ef"/>
+    <ellipse cx="335" cy="252" rx="35" ry="8" fill="#c27d4b"/>
+    <path d="M300 250h70l-8 68h-54z" fill="none" stroke="#e5d3bf" stroke-width="3"/>
+  </g>
+  <g>
+    <path d="M400 262h64l-7 56h-50z" fill="#fff8ef"/>
+    <ellipse cx="432" cy="264" rx="32" ry="7" fill="#c27d4b"/>
+    <path d="M400 262h64l-7 56h-50z" fill="none" stroke="#e5d3bf" stroke-width="3"/>
+  </g>
+  <g fill="none" stroke="#e5d3bf" stroke-width="5" stroke-linecap="round">
+    <path d="M326 236c-10-12 10-20 0-34"/><path d="M432 248c-10-12 10-20 0-34"/>
+  </g>
+  <ellipse cx="510" cy="306" rx="26" ry="9" fill="#e8c48f"/>
+  <ellipse cx="510" cy="300" rx="24" ry="8" fill="#f1d3a2"/>
+</svg>
